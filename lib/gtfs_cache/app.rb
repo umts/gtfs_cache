@@ -35,7 +35,7 @@ module GtfsCache
     end
 
     get "/up" do
-      200
+      Store.gtfs_schedule_routes.present? && Store.gtfs_realtime_alerts.present? ? 200 : 503
     end
 
     get "/*" do
