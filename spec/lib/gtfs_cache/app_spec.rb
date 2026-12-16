@@ -72,9 +72,23 @@ RSpec.describe GtfsCache::App do
   describe "GET /up" do
     subject(:call) { get "/up" }
 
-    it "responds with an ok status" do
-      call
-      expect(last_response.status).to eq(200)
+    context "when data has not been cached" do
+      it "responds with a service unavailable status" do
+        call
+        expect(last_response.status).to eq(503)
+      end
+    end
+
+    context "when data has been cached" do
+      before do
+        redis.set("gtfs_schedule_routes:data", "cached data")
+        redis.set("gtfs_realtime_alerts:data", "cached data")
+      end
+
+      it "responds with an ok status" do
+        call
+        expect(last_response.status).to eq(200)
+      end
     end
   end
 
