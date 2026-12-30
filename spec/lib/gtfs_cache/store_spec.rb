@@ -133,12 +133,12 @@ RSpec.describe GtfsCache::Store do
 
     it_behaves_like "it writes to the cache", key: "gtfs_schedule", ttl: 1.day do
       let(:request_stub) { stub_request(:get, "https://www.pvta.com/g_trans/google_transit.zip") }
-      let(:remote_data) { file_fixture("schedule1.zip").read }
+      let(:remote_data) { file_fixture("schedule1.zip").binread }
     end
 
     it_behaves_like "it writes to the cache", key: "gtfs_schedule_routes", ttl: 1.day do
       let(:request_stub) { stub_request(:get, "https://www.pvta.com/g_trans/google_transit.zip") }
-      let(:remote_data) { file_fixture("schedule1.zip").read }
+      let(:remote_data) { file_fixture("schedule1.zip").binread }
       let(:local_data) { file_fixture("schedule1/routes.txt").read }
     end
 
